@@ -26,6 +26,23 @@ async function adKeywords(keyword) {
   return { self: self ? { ...self, total: self.pc + self.mo } : null, related: list.slice(0, 40).map(k => ({ ...k, total: k.pc + k.mo })) };
 }
 
+// 여러 키워드 검색량을 한 번에(검색광고는 한 번에 힌트 5개까지). 돌려주는 값: Map(정규화 키워드 → {total, comp})
+async function adVolumes(keywords) {
+  const out = new Map(); if (!AD) return out;
+  const list = [...new Set(keywords.map(norm).filter(Boolean))];
+  for (let i = 0; i < list.length; i += 5) {
+    const ts = String(Date.now()), uri = '/keywordstool';
+    const sig = crypto.createHmac('sha256', AD.secret).update(`${ts}.GET.${uri}`).digest('base64');
+    try {
+      const r = await fetch('https://api.searchad.naver.com' + uri + '?showDetail=1&hintKeywords=' + encodeURIComponent(list.slice(i, i + 5).join(',')), { headers: { 'X-Timestamp': ts, 'X-API-KEY': AD.key, 'X-Customer': AD.customer, 'X-Signature': sig }, signal: AbortSignal.timeout(15000) });
+      if (!r.ok) continue;
+      for (const k of (await r.json()).keywordList || []) out.set(norm(k.relKeyword), { total: num(k.monthlyPcQcCnt) + num(k.monthlyMobileQcCnt), comp: k.compIdx || '' });
+    } catch {}
+    await new Promise(res => setTimeout(res, 250));
+  }
+  return out;
+}
+
 /* ---- 업체 단어(지역어·진료어) ---- */
 // 업체 설정에 areas/topics 가 없으면 키워드 칸에서 뽑는다: 앞 2~3글자(동·구·시로 끝나면 3글자)를 지역어로, 나머지를 진료어로.
 function vendorWords(v) {
@@ -70,20 +87,29 @@ async function recentTitles(ids) {
   return [];
 }
 
+const serpCache = new Map();
 // 키워드 하나 분석. vendor: 저장된 업체 설정, history: 순위 기록
 async function analyzeKeyword(keyword, vendor, history) {
   const words = vendorWords(vendor);
   const ids = String(vendor.ids || '').split(/[,\n]/).map(x => x.trim()).filter(Boolean);
   const imp = parseList(vendor.search).find(k => norm(k.keyword) === norm(keyword));
-  const s = await checkers.checkSearch(keyword, ids, { interactive: false });
-  await checkers.closeBrowser();
-  if (s.status === '확인필요') return { keyword, error: s.note || '통검을 읽지 못함' };
+  // 같은 날 같은 키워드·식별어면 통검·상위 글 발행일을 다시 읽지 않는다(한 번에 10~20초 절약)
+  const ck = new Date().toLocaleDateString('sv-SE') + '|' + norm(keyword) + '|' + ids.join(',');
+  let c = serpCache.get(ck);
+  if (!c) {
+    const s = await checkers.checkSearch(keyword, ids, { interactive: false });
+    await checkers.closeBrowser();
+    if (s.status === '확인필요') return { keyword, error: s.note || '통검을 읽지 못함' };
+    const ages = [];
+    for (const it of (s.list || []).slice(0, 10).filter(x => x.type === '블로그').slice(0, 4)) { const p = await analyzePost(it, keyword); if (p.analyzed && p.ageDays != null) ages.push(p.ageDays); }
+    ages.sort((a, b) => a - b);
+    c = { s, medAge: ages.length ? ages[Math.floor(ages.length / 2)] : null };
+    if (serpCache.size > 300) serpCache.clear();
+    serpCache.set(ck, c);
+  }
+  const { s, medAge } = c;
   const top = (s.list || []).slice(0, 10);
   const cnt = t => top.filter(x => x.type === t).length;
-  // 상위 블로그 글 발행일(최대 4개)로 최신성 판단
-  const ages = [];
-  for (const it of top.filter(x => x.type === '블로그').slice(0, 4)) { const p = await analyzePost(it, keyword); if (p.analyzed && p.ageDays != null) ages.push(p.ageDays); }
-  ages.sort((a, b) => a - b); const medAge = ages.length ? ages[Math.floor(ages.length / 2)] : null;
   let ad = null; try { ad = await adKeywords(keyword); } catch {}
   const vol = ad && ad.self ? ad.self.total : null;
   const own = (s.found || []).filter(f => f.by === '자사 채널').map(f => f.rank);
@@ -112,6 +138,12 @@ async function analyzeKeyword(keyword, vendor, history) {
   const hist = history[`search|${vendor.name}|${keyword}`] || [];
   const prevExposed = hist.slice(0, -1).some(e => e.rank);
   if (ownBest == null && prevExposed) { need += 30; reasons.push('예전엔 노출됐는데 지금 빠짐'); }
+  else if (ownBest != null) {
+    // 최근 30일 최고 순위보다 3칸 이상 떨어졌으면 하락으로 보고 필요도를 올린다
+    const since = new Date(Date.now() - 30 * 86400e3).toLocaleDateString('sv-SE');
+    const best = Math.min(...hist.filter(e => e.rank && e.date >= since).map(e => e.rank), Infinity);
+    if (best !== Infinity && ownBest - best >= 3) { need += 15; reasons.push(`최근 최고 ${best}위에서 ${ownBest}위로 하락`); }
+  }
   if (imp) need += imp.at * 10 + Math.max(0, 10 - imp.order);
   const recent = (await recentTitles(ids)).filter(x => norm(x.title).includes(norm(keyword)) && Date.now() - x.date < 14 * 86400e3);
   if (recent.length) { need -= 25; reasons.push('최근 2주 안에 자사 블로그에 같은 키워드 글 있음'); }
@@ -150,6 +182,31 @@ function pickCandidates(list, vendor, already) {
   return out;
 }
 
+// 후보 발굴(통검을 열지 않아 빠름): 업체 키워드마다 검색광고 연관키워드를 받아 업체에 맞는 것만 남기고
+// 진료어가 들어간 것 우선 → 검색량 순으로 정렬. 검색광고 키가 없으면 빈 목록(화면이 통검 관련검색어로 대신 고른다).
+async function discover(vendor, limit = 30) {
+  if (!AD) return { enabled: false, candidates: [] };
+  const words = vendorWords(vendor);
+  const base = parseList(vendor.search).map(k => k.keyword);
+  const banned = String(vendor.banned || '').split(/\r?\n/).map(l => l.split('|')[0].trim()).filter(Boolean);
+  const seen = new Set(base.map(norm)); const pool = [];
+  for (const kw of base.slice(0, 15)) {
+    let r = null; try { r = await adKeywords(kw); } catch {}
+    for (const k of (r && r.related) || []) {
+      const n = norm(k.keyword); if (seen.has(n)) continue; seen.add(n);
+      if (!words.areas.some(a => n.includes(norm(a)))) continue;          // 지역어 없는 전국 키워드는 제외
+      if (isForeignBrand(k.keyword, words)) continue;                     // 다른 업체 이름
+      if (banned.some(b => n.includes(norm(b))) || PRICE_COMP.test(k.keyword)) continue;
+      if (k.total < 20) continue;                                           // 검색이 거의 없는 키워드
+      const topic = words.topics.some(t => n.includes(norm(t)));
+      pool.push({ keyword: k.keyword, volume: k.total, comp: k.comp, topic, from: kw });
+    }
+    await new Promise(res => setTimeout(res, 250));
+  }
+  pool.sort((a, b) => (b.topic - a.topic) || (b.volume - a.volume));
+  return { enabled: true, candidates: pool.slice(0, limit) };
+}
+
 // 검색광고 키 점검: 고정 키워드 하나로 호출해 성공 여부와 HTTP 상태만 돌려준다
 async function adCheck() {
   const r = await adKeywords('임플란트');
@@ -158,4 +215,4 @@ async function adCheck() {
   return { ok: true, status: 'ok', sample: !!(r.related && r.related.length) };
 }
 
-module.exports = { analyzeKeyword, pickCandidates, vendorWords, isForeignBrand, adEnabled: () => !!AD, adCheck };
+module.exports = { analyzeKeyword, pickCandidates, discover, adVolumes, vendorWords, isForeignBrand, adEnabled: () => !!AD, adCheck };

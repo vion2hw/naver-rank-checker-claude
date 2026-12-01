@@ -302,6 +302,46 @@ const server = http.createServer(async (req, res) => {
     if (!v) return json({ error: '저장된 업체가 아닙니다.' }, 404);
     return json({ candidates: keywordlab.pickCandidates(b.list || [], v, b.already || []), adEnabled: keywordlab.adEnabled() });
   }
+  // 검색량 기반 후보 발굴(통검 안 염, 몇 초): ?vendor=
+  if (u.pathname === '/api/keyword-discover') {
+    const v = (loadSettings().vendors || []).find(x => x.name === (u.searchParams.get('vendor') || ''));
+    if (!v) return json({ error: '저장된 업체가 아닙니다.' }, 404);
+    try { return json(await keywordlab.discover(v)); } catch (e) { return json({ enabled: keywordlab.adEnabled(), candidates: [], error: e.message }); }
+  }
+  // 오늘의 추천 결과 보관: GET ?vendor= → 마지막 결과 / POST { vendor, rows, picks } → 저장(업체별 최근 10회)
+  if (u.pathname === '/api/keyword-report') {
+    const h = store.getHistory();
+    if (req.method === 'POST') {
+      const b = await body(req);
+      if (!b.vendor || !Array.isArray(b.rows)) return json({ error: '내용이 없습니다.' }, 400);
+      const key = `today|${b.vendor}`;
+      const pick = r => ({ keyword: r.keyword, source: r.source, channel: r.channel, score: r.score, need: r.need, fit: r.fit, difficulty: r.difficulty, level: r.level, cafe: r.cafe, volume: r.volume, comp: r.comp, ownBest: r.ownBest, important: r.important, reasons: r.reasons, url: r.url, error: r.error });
+      h[key] = (h[key] || []).concat({ at: new Date().toLocaleString('sv-SE').slice(0, 16), rows: b.rows.slice(0, 60).map(pick), picks: (b.picks || []).slice(0, 10).map(pick) }).slice(-10);
+      store.touchHistory();
+      return json({ ok: true });
+    }
+    const list = h[`today|${u.searchParams.get('vendor') || ''}`] || [];
+    return json(list.length ? list[list.length - 1] : null);
+  }
+  // 오늘의 추천 엑셀: POST { vendor, rows, picks }
+  if (u.pathname === '/api/keyword-export' && req.method === 'POST') {
+    const b = await body(req);
+    const ExcelJS = require('exceljs');
+    const wb = new ExcelJS.Workbook();
+    const sheet = (name, head, data, widths) => {
+      const ws = wb.addWorksheet(name); ws.addRow(head).font = { bold: true };
+      data.forEach(r => ws.addRow(r)); ws.columns.forEach((c, k) => { c.width = widths[k] || 14; }); ws.views = [{ state: 'frozen', ySplit: 1 }];
+    };
+    const line = r => [r.keyword, r.channel || '', r.score || 0, r.need, r.fit, r.level ? `${r.level}(${r.difficulty})` : '', r.cafe, r.volume == null ? '' : r.volume, r.comp || '', r.ownBest || '', r.source || '', (r.reasons || []).join(' · ') || r.error || '', r.url || ''];
+    const head = ['키워드', '추천 채널', '점수', '필요도', '업체 적합', '난이도', '카페 적합', '월 검색량', '경쟁', '자사 순위', '출처', '이유', '검색주소'];
+    const widths = [18, 14, 7, 8, 9, 10, 9, 10, 7, 9, 12, 70, 40];
+    sheet('오늘 발행 추천', ['순'].concat(head), (b.picks || []).map((r, i) => [i + 1].concat(line(r))), [5].concat(widths));
+    sheet('전체 분석', head, (b.rows || []).map(line), widths);
+    const buf = await wb.xlsx.writeBuffer();
+    const name = encodeURIComponent(`${safe(b.vendor || '업체')}_오늘의추천_${stamp()}.xlsx`);
+    res.writeHead(200, { 'content-type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'content-disposition': `attachment; filename*=UTF-8''${name}` });
+    return res.end(Buffer.from(buf));
+  }
   if (u.pathname === '/api/review' && req.method === 'POST') {
     const b = await body(req);
     if (!String(b.text || '').trim()) return json({ error: '본문을 붙여 넣어 주세요.' }, 400);
