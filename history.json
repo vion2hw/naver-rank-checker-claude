@@ -31,5 +31,403 @@
    "title": "청주시금천동치과 하얀미소치과, 검진 및 진료 안내",
    "type": "블로그"
   }
+ ],
+ "today|하얀미소치과의원": [
+  {
+   "at": "2026-12-01 16:50",
+   "rows": [
+    {
+     "keyword": "청주임플란트",
+     "source": "업체 키워드",
+     "channel": "외부블(체험)",
+     "score": 96,
+     "need": 100,
+     "fit": 100,
+     "difficulty": 54,
+     "level": "중",
+     "cafe": 45,
+     "volume": 1740,
+     "comp": "높음",
+     "ownBest": null,
+     "important": 2,
+     "reasons": [
+      "자사 노출 없음",
+      "외부 글 5위",
+      "상위 블로그 가운데 발행 0일 전",
+      "상위10: 블로그 5 · 카페 3 · 웹 2"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8"
+    },
+    {
+     "keyword": "청주치아교정",
+     "source": "업체 키워드",
+     "channel": "외부블(체험)",
+     "score": 88,
+     "need": 89,
+     "fit": 100,
+     "difficulty": 40,
+     "level": "중",
+     "cafe": 45,
+     "volume": 570,
+     "comp": "중간",
+     "ownBest": null,
+     "important": 1,
+     "reasons": [
+      "자사 노출 없음",
+      "상위 블로그 가운데 발행 9일 전",
+      "상위10: 블로그 6 · 카페 3 · 웹 1"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EC%B9%98%EC%95%84%EA%B5%90%EC%A0%95"
+    },
+    {
+     "keyword": "금천동치과",
+     "source": "업체 키워드",
+     "channel": "유지(발행 불필요)",
+     "score": 0,
+     "need": 2,
+     "fit": 100,
+     "difficulty": 37,
+     "level": "하",
+     "cafe": 45,
+     "volume": 300,
+     "comp": "높음",
+     "ownBest": 2,
+     "important": 0,
+     "reasons": [
+      "최근 2주 안에 자사 블로그에 같은 키워드 글 있음",
+      "자사 2위",
+      "외부 글 15위",
+      "상위 블로그 가운데 발행 8일 전",
+      "상위10: 블로그 7 · 카페 3 · 웹 0"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EA%B8%88%EC%B2%9C%EB%8F%99%EC%B9%98%EA%B3%BC"
+    },
+    {
+     "keyword": "청주치과",
+     "source": "검색량 후보",
+     "channel": "외부카페",
+     "score": 60,
+     "need": 20,
+     "fit": 100,
+     "difficulty": 71,
+     "level": "상",
+     "cafe": 60,
+     "volume": 13080,
+     "comp": "중간",
+     "ownBest": 8,
+     "important": 0,
+     "reasons": [
+      "최근 2주 안에 자사 블로그에 같은 키워드 글 있음",
+      "자사 8위",
+      "상위 블로그 가운데 발행 0일 전",
+      "상위10: 블로그 4 · 카페 4 · 웹 2"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EC%B9%98%EA%B3%BC"
+    },
+    {
+     "keyword": "청주교정치과",
+     "source": "검색량 후보",
+     "channel": "외부블(체험)",
+     "score": 81,
+     "need": 72,
+     "fit": 100,
+     "difficulty": 48,
+     "level": "중",
+     "cafe": 45,
+     "volume": 870,
+     "comp": "중간",
+     "ownBest": null,
+     "important": 0,
+     "reasons": [
+      "자사 노출 없음",
+      "상위 블로그 가운데 발행 9일 전",
+      "상위10: 블로그 4 · 카페 3 · 웹 2"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EA%B5%90%EC%A0%95%EC%B9%98%EA%B3%BC"
+    },
+    {
+     "keyword": "청주치과추천",
+     "source": "검색량 후보",
+     "channel": "유지(발행 불필요)",
+     "score": 0,
+     "need": 41,
+     "fit": 100,
+     "difficulty": 54,
+     "level": "중",
+     "cafe": 75,
+     "volume": 720,
+     "comp": "높음",
+     "ownBest": 4,
+     "important": 0,
+     "reasons": [
+      "자사 4위",
+      "상위 블로그 가운데 발행 0일 전",
+      "상위10: 블로그 4 · 카페 3 · 웹 3"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EC%B9%98%EA%B3%BC%EC%B6%94%EC%B2%9C"
+    },
+    {
+     "keyword": "청주치과잘하는곳",
+     "source": "검색량 후보",
+     "channel": "외부카페",
+     "score": 76,
+     "need": 71,
+     "fit": 90,
+     "difficulty": 53,
+     "level": "중",
+     "cafe": 75,
+     "volume": 460,
+     "comp": "높음",
+     "ownBest": null,
+     "important": 0,
+     "reasons": [
+      "\"잘하는 곳\"은 의료 원고에 못 쓰는 표현 → 카페 질문형으로만",
+      "자사 노출 없음",
+      "외부 글 14위",
+      "상위 블로그 가운데 발행 15일 전",
+      "상위10: 블로그 6 · 카페 3 · 웹 1"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EC%B9%98%EA%B3%BC%EC%9E%98%ED%95%98%EB%8A%94%EA%B3%B3"
+    },
+    {
+     "keyword": "청주임플란트치과",
+     "source": "검색량 후보",
+     "channel": "공식 블로그",
+     "score": 77,
+     "need": 70,
+     "fit": 100,
+     "difficulty": 38,
+     "level": "하",
+     "cafe": 45,
+     "volume": 270,
+     "comp": "높음",
+     "ownBest": null,
+     "important": 0,
+     "reasons": [
+      "자사 노출 없음",
+      "상위 블로그 가운데 발행 0일 전",
+      "상위10: 블로그 6 · 카페 3 · 웹 1"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8%EC%B9%98%EA%B3%BC"
+    },
+    {
+     "keyword": "청주수면임플란트",
+     "source": "검색량 후보",
+     "channel": "외부블(건바이)",
+     "score": 76,
+     "need": 69,
+     "fit": 100,
+     "difficulty": 85,
+     "level": "상",
+     "cafe": 45,
+     "volume": 160,
+     "comp": "높음",
+     "ownBest": null,
+     "important": 0,
+     "reasons": [
+      "자사 노출 없음",
+      "상위 블로그 가운데 발행 78일 전",
+      "상위10: 블로그 2 · 카페 3 · 웹 5"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EC%88%98%EB%A9%B4%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8"
+    },
+    {
+     "keyword": "청주시치과",
+     "source": "검색량 후보",
+     "channel": "유지(발행 불필요)",
+     "score": 0,
+     "need": 13,
+     "fit": 100,
+     "difficulty": 44,
+     "level": "중",
+     "cafe": 45,
+     "volume": 100,
+     "comp": "높음",
+     "ownBest": 4,
+     "important": 0,
+     "reasons": [
+      "최근 2주 안에 자사 블로그에 같은 키워드 글 있음",
+      "자사 4위",
+      "상위 블로그 가운데 발행 0일 전",
+      "상위10: 블로그 4 · 카페 3 · 웹 3"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EC%8B%9C%EC%B9%98%EA%B3%BC"
+    },
+    {
+     "keyword": "청주교정치과추천",
+     "source": "검색량 후보",
+     "channel": "외부카페",
+     "score": 74,
+     "need": 68,
+     "fit": 100,
+     "difficulty": 43,
+     "level": "중",
+     "cafe": 75,
+     "volume": 85,
+     "comp": "높음",
+     "ownBest": null,
+     "important": 0,
+     "reasons": [
+      "자사 노출 없음",
+      "상위 블로그 가운데 발행 9일 전",
+      "상위10: 블로그 4 · 카페 3 · 웹 2"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EA%B5%90%EC%A0%95%EC%B9%98%EA%B3%BC%EC%B6%94%EC%B2%9C"
+    },
+    {
+     "keyword": "청주임플란트가격",
+     "source": "검색량 후보",
+     "channel": "외부카페",
+     "score": 59,
+     "need": 38,
+     "fit": 100,
+     "difficulty": 20,
+     "level": "하",
+     "cafe": 75,
+     "volume": 80,
+     "comp": "높음",
+     "ownBest": 9,
+     "important": 0,
+     "reasons": [
+      "자사 9위",
+      "외부 글 14위",
+      "상위 블로그 가운데 발행 7일 전",
+      "상위10: 블로그 7 · 카페 3 · 웹 0"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8%EA%B0%80%EA%B2%A9"
+    },
+    {
+     "keyword": "청주치과병원",
+     "source": "검색량 후보",
+     "channel": "외부블(건바이)",
+     "score": 73,
+     "need": 67,
+     "fit": 100,
+     "difficulty": 68,
+     "level": "상",
+     "cafe": 45,
+     "volume": 70,
+     "comp": "높음",
+     "ownBest": null,
+     "important": 0,
+     "reasons": [
+      "자사 노출 없음",
+      "상위 블로그 가운데 발행 6일 전",
+      "상위10: 블로그 1 · 카페 3 · 웹 6"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EC%B9%98%EA%B3%BC%EB%B3%91%EC%9B%90"
+    }
+   ],
+   "picks": [
+    {
+     "keyword": "청주임플란트",
+     "source": "업체 키워드",
+     "channel": "외부블(체험)",
+     "score": 96,
+     "need": 100,
+     "fit": 100,
+     "difficulty": 54,
+     "level": "중",
+     "cafe": 45,
+     "volume": 1740,
+     "comp": "높음",
+     "ownBest": null,
+     "important": 2,
+     "reasons": [
+      "자사 노출 없음",
+      "외부 글 5위",
+      "상위 블로그 가운데 발행 0일 전",
+      "상위10: 블로그 5 · 카페 3 · 웹 2"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8"
+    },
+    {
+     "keyword": "청주치아교정",
+     "source": "업체 키워드",
+     "channel": "외부블(체험)",
+     "score": 88,
+     "need": 89,
+     "fit": 100,
+     "difficulty": 40,
+     "level": "중",
+     "cafe": 45,
+     "volume": 570,
+     "comp": "중간",
+     "ownBest": null,
+     "important": 1,
+     "reasons": [
+      "자사 노출 없음",
+      "상위 블로그 가운데 발행 9일 전",
+      "상위10: 블로그 6 · 카페 3 · 웹 1"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EC%B9%98%EC%95%84%EA%B5%90%EC%A0%95"
+    },
+    {
+     "keyword": "청주임플란트치과",
+     "source": "검색량 후보",
+     "channel": "공식 블로그",
+     "score": 77,
+     "need": 70,
+     "fit": 100,
+     "difficulty": 38,
+     "level": "하",
+     "cafe": 45,
+     "volume": 270,
+     "comp": "높음",
+     "ownBest": null,
+     "important": 0,
+     "reasons": [
+      "자사 노출 없음",
+      "상위 블로그 가운데 발행 0일 전",
+      "상위10: 블로그 6 · 카페 3 · 웹 1"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8%EC%B9%98%EA%B3%BC"
+    },
+    {
+     "keyword": "청주치과잘하는곳",
+     "source": "검색량 후보",
+     "channel": "외부카페",
+     "score": 76,
+     "need": 71,
+     "fit": 90,
+     "difficulty": 53,
+     "level": "중",
+     "cafe": 75,
+     "volume": 460,
+     "comp": "높음",
+     "ownBest": null,
+     "important": 0,
+     "reasons": [
+      "\"잘하는 곳\"은 의료 원고에 못 쓰는 표현 → 카페 질문형으로만",
+      "자사 노출 없음",
+      "외부 글 14위",
+      "상위 블로그 가운데 발행 15일 전",
+      "상위10: 블로그 6 · 카페 3 · 웹 1"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EC%B9%98%EA%B3%BC%EC%9E%98%ED%95%98%EB%8A%94%EA%B3%B3"
+    },
+    {
+     "keyword": "청주수면임플란트",
+     "source": "검색량 후보",
+     "channel": "외부블(건바이)",
+     "score": 76,
+     "need": 69,
+     "fit": 100,
+     "difficulty": 85,
+     "level": "상",
+     "cafe": 45,
+     "volume": 160,
+     "comp": "높음",
+     "ownBest": null,
+     "important": 0,
+     "reasons": [
+      "자사 노출 없음",
+      "상위 블로그 가운데 발행 78일 전",
+      "상위10: 블로그 2 · 카페 3 · 웹 5"
+     ],
+     "url": "https://m.search.naver.com/search.naver?query=%EC%B2%AD%EC%A3%BC%EC%88%98%EB%A9%B4%EC%9E%84%ED%94%8C%EB%9E%80%ED%8A%B8"
+    }
+   ]
+  }
  ]
 }
